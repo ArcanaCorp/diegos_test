@@ -1,10 +1,7 @@
-export const formatCurrency = (value) =>
-    new Intl.NumberFormat('es-PE', {
-        style: 'currency',
-        currency: 'PEN',
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-    }).format(Number(value) || 0);
+import { formatCurrency } from '@/shared/utils/format/currency';
+import { formatDate } from '@/shared/utils/date/format-date';
+
+export { formatCurrency, formatDate };
 
 export const formatPercentage = (value) => {
     const percentage = Number(value) || 0;
@@ -60,17 +57,4 @@ export function normalizeLowStock(data) {
             0
         ),
     }));
-}
-
-export function formatDate(value) {
-    if (!value) return '';
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) return String(value);
-
-    return new Intl.DateTimeFormat('es-PE', {
-        day: '2-digit',
-        month: 'short',
-    }).format(date);
 }
