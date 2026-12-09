@@ -1,0 +1,28 @@
+.main {
+    width: 100dvw;
+    height: 100dvh;
+    display: grid;
+    place-items: center;
+}
+
+.content {
+    width: 60%;
+    margin: auto;
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+}
+
+.logo {
+    width: 20%;
+    margin: auto;
+}
+
+.card {
+    width: 40%;
+    margin: auto;
+    padding: 1rem;
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+}

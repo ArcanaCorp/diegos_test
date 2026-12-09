@@ -1,0 +1,451 @@
+/* ==========================================================================
+   BUTTON — DIEGO'S ERP
+   ========================================================================== */
+
+.button {
+    /* Base */
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+
+    flex-shrink: 0;
+    vertical-align: middle;
+
+    font-family: var(--font-family-sans);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    line-height: var(--leading-none);
+    white-space: nowrap;
+    text-decoration: none;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-button);
+
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+
+    transition:
+        var(--transition-colors),
+        var(--transition-shadow),
+        var(--transition-transform);
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================================================
+   01. CONTENT
+   ========================================================================== */
+
+.button__content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+
+    min-width: 0;
+    pointer-events: none;
+}
+
+.button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    line-height: 0;
+}
+
+.button__icon svg {
+    display: block;
+    width: var(--icon-size-md);
+    height: var(--icon-size-md);
+}
+
+/* ==========================================================================
+   02. SIZES
+   ========================================================================== */
+
+.button--xs {
+    height: var(--button-height-xs);
+    padding-inline: 9px;
+    gap: var(--space-xs);
+    font-size: var(--text-xs);
+}
+
+.button--xs .button__icon svg {
+    width: var(--icon-size-xs);
+    height: var(--icon-size-xs);
+}
+
+.button--sm {
+    height: var(--button-height-sm);
+    padding-inline: var(--button-padding-x-sm);
+    font-size: var(--text-xs);
+}
+
+.button--sm .button__icon svg {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+}
+
+.button--md {
+    height: var(--button-height-md);
+    padding-inline: var(--button-padding-x-md);
+    font-size: var(--text-sm);
+}
+
+.button--lg {
+    height: var(--button-height-lg);
+    padding-inline: var(--button-padding-x-lg);
+    font-size: var(--text-md);
+}
+
+.button--xl {
+    height: var(--button-height-xl);
+    padding-inline: 24px;
+    font-size: var(--text-md);
+}
+
+.button--lg .button__icon svg,
+.button--xl .button__icon svg {
+    width: var(--icon-size-lg);
+    height: var(--icon-size-lg);
+}
+
+/* ==========================================================================
+   03. VARIANTS
+   ========================================================================== */
+
+/* Primary */
+
+.button--primary {
+    color: var(--color-primary-contrast);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.button--primary:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.button--primary:active:not(:disabled) {
+    background: var(--color-primary-active);
+    border-color: var(--color-primary-active);
+}
+
+/* Secondary */
+
+.button--secondary {
+    color: var(--color-text-primary);
+    background: var(--color-surface-sunken);
+    border-color: var(--color-border);
+}
+
+.button--secondary:hover:not(:disabled) {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-strong);
+}
+
+.button--secondary:active:not(:disabled) {
+    background: var(--color-surface-selected);
+}
+
+/* Outline */
+
+.button--outline {
+    color: var(--color-text-primary);
+    background: transparent;
+    border-color: var(--color-border-strong);
+}
+
+.button--outline:hover:not(:disabled) {
+    background: var(--color-surface-hover);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.button--outline:active:not(:disabled) {
+    background: var(--color-primary-soft);
+}
+
+/* Ghost */
+
+.button--ghost {
+    color: var(--color-text-secondary);
+    background: transparent;
+    border-color: transparent;
+}
+
+.button--ghost:hover:not(:disabled) {
+    color: var(--color-text-primary);
+    background: var(--color-surface-hover);
+}
+
+.button--ghost:active:not(:disabled) {
+    background: var(--color-surface-selected);
+}
+
+/* Danger */
+
+.button--danger {
+    color: #ffffff;
+    background: var(--color-danger-600);
+    border-color: var(--color-danger-600);
+}
+
+.button--danger:hover:not(:disabled) {
+    background: var(--color-danger-700);
+    border-color: var(--color-danger-700);
+}
+
+.button--danger:active:not(:disabled) {
+    background: var(--color-danger-800);
+    border-color: var(--color-danger-800);
+}
+
+/* Success */
+
+.button--success {
+    color: #ffffff;
+    background: var(--color-success-600);
+    border-color: var(--color-success-600);
+}
+
+.button--success:hover:not(:disabled) {
+    background: var(--color-success-700);
+    border-color: var(--color-success-700);
+}
+
+.button--success:active:not(:disabled) {
+    background: var(--color-success-800);
+    border-color: var(--color-success-800);
+}
+
+/* Warning */
+
+.button--warning {
+    color: #ffffff;
+    background: var(--color-warning-600);
+    border-color: var(--color-warning-600);
+}
+
+.button--warning:hover:not(:disabled) {
+    background: var(--color-warning-700);
+    border-color: var(--color-warning-700);
+}
+
+.button--warning:active:not(:disabled) {
+    background: var(--color-warning-800);
+    border-color: var(--color-warning-800);
+}
+
+/* Link */
+
+.button--link {
+    height: auto;
+    padding: 0;
+
+    color: var(--color-text-link);
+    background: transparent;
+    border-color: transparent;
+
+    text-decoration: none;
+}
+
+.button--link:hover:not(:disabled) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.button--link:active:not(:disabled) {
+    opacity: 0.75;
+}
+
+/* ==========================================================================
+   04. RADIUS VARIATIONS
+   ========================================================================== */
+
+.button--radius-none {
+    border-radius: var(--radius-none);
+}
+
+.button--radius-sm {
+    border-radius: var(--radius-sm);
+}
+
+.button--radius-md {
+    border-radius: var(--radius-md);
+}
+
+.button--radius-lg {
+    border-radius: var(--radius-lg);
+}
+
+.button--radius-xl {
+    border-radius: var(--radius-xl);
+}
+
+.button--radius-2xl {
+    border-radius: var(--radius-2xl);
+}
+
+.button--radius-full {
+    border-radius: var(--radius-full);
+}
+
+/* ==========================================================================
+   05. ICON ONLY
+   Always square, centered and independent of horizontal padding.
+   ========================================================================== */
+
+.button--icon-only {
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    gap: 0;
+}
+
+.button--icon-only.button--xs {
+    width: var(--button-height-xs);
+    min-width: var(--button-height-xs);
+}
+
+.button--icon-only.button--sm {
+    width: var(--button-height-sm);
+    min-width: var(--button-height-sm);
+}
+
+.button--icon-only.button--md {
+    width: var(--button-height-md);
+    min-width: var(--button-height-md);
+}
+
+.button--icon-only.button--lg {
+    width: var(--button-height-lg);
+    min-width: var(--button-height-lg);
+}
+
+.button--icon-only.button--xl {
+    width: var(--button-height-xl);
+    min-width: var(--button-height-xl);
+}
+
+.button--icon-only .button__content {
+    width: 100%;
+    height: 100%;
+}
+
+.button--icon-only .button__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   06. FULL WIDTH
+   ========================================================================== */
+
+.button--full {
+    display: flex;
+    width: 100%;
+}
+
+/* ==========================================================================
+   07. LOADING
+   Spinner overlays the content to prevent layout shifts.
+   ========================================================================== */
+
+.button__spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 17px;
+    height: 17px;
+
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--radius-full);
+
+    animation: button-spin 650ms linear infinite;
+
+    transform: translate(-50%, -50%);
+}
+
+.button--loading .button__content {
+    visibility: hidden;
+}
+
+@keyframes button-spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   08. INTERACTION STATES
+   ========================================================================== */
+
+.button:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+    z-index: 1;
+}
+
+.button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+/* Disabled */
+
+.button:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Loading */
+
+.button--loading {
+    cursor: wait;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   09. DARK THEME COMPATIBILITY
+   Semantic tokens handle most colors automatically.
+   Solid feedback buttons retain their contrast.
+   ========================================================================== */
+
+[data-theme="dark"] .button--danger {
+    color: #ffffff;
+}
+
+[data-theme="dark"] .button--success {
+    color: #ffffff;
+}
+
+[data-theme="dark"] .button--warning {
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   10. ACCESSIBILITY / MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .button,
+    .button__spinner {
+        animation: none;
+        transition: none;
+    }
+
+    .button:active:not(:disabled) {
+        transform: none;
+    }
+}

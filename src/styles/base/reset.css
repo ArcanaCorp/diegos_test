@@ -1,0 +1,266 @@
+/* ==========================================================================
+   RESET.CSS
+   Reset moderno para Next.js. Importar DESPUÉS de tokens.css.
+   Usa solo tokens semánticos (sin hex directos).
+   ========================================================================== */
+
+/* Box model */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Quitar márgenes y paddings por defecto */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* Base del documento */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    tab-size: 4;
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+body {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    font-weight: var(--font-normal);
+    line-height: var(--leading-normal);
+    color: var(--color-dark);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Next.js: el contenedor raíz ocupa toda la altura */
+#__next,
+body > div:first-child {
+    min-height: 100vh;
+}
+
+/* Medios */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+.lucide {
+    stroke-width: 1.5;
+}
+
+img,
+video {
+    height: auto;
+}
+
+/* Tipografía */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+b,
+strong {
+    font-weight: var(--font-semibold);
+}
+
+small {
+    font-size: var(--text-sm);
+}
+
+code,
+kbd,
+samp,
+pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+}
+
+/* Enlaces */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Listas */
+ul,
+ol {
+    list-style: none;
+}
+
+/* Tablas */
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 100%;
+}
+
+th,
+td {
+    text-align: left;
+    vertical-align: middle;
+}
+
+/* Separadores */
+hr {
+    border: 0;
+    border-top: var(--border);
+    height: 0;
+}
+
+/* Citas */
+blockquote,
+q {
+    quotes: none;
+}
+
+/* Formularios: heredan tipografía */
+button,
+input,
+select,
+textarea,
+optgroup {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+button,
+[type="button"],
+[type="submit"],
+[type="reset"],
+select {
+    cursor: pointer;
+    text-transform: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+    cursor: not-allowed;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-neutral-500);
+    opacity: 1;
+}
+
+/* Quitar estilos nativos de inputs numéricos y de búsqueda */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+fieldset {
+    border: 0;
+    min-width: 0;
+}
+
+legend {
+    padding: 0;
+}
+
+/* Elementos interactivos varios */
+summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Accesibilidad: foco visible solo con teclado */
+:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: var(--border-width-2) solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Selección de texto */
+::selection {
+    background-color: var(--color-primary-transparent-20);
+    color: var(--color-primary-active);
+}
+
+/* Scrollbar sutil (escritorio) */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-taupe-300) transparent;
+}
+
+/* Respeta usuarios que reducen animaciones */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

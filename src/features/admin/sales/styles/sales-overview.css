@@ -1,0 +1,73 @@
+.sales-overview {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sales-overview__content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sales-overview__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.sales-overview__title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--foreground);
+    margin: 0;
+}
+
+.sales-overview__description {
+    font-size: 13px;
+    color: var(--muted-foreground);
+    margin-top: 5px;
+}
+
+.sales-overview__metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.sales-overview__metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.sales-overview__metric-label {
+    font-size: 13px;
+    color: var(--muted-foreground);
+}
+
+.sales-overview__metric-value {
+    font-size: 25px;
+    font-weight: 700;
+    margin-top: 8px;
+    color: var(--foreground);
+}
+
+@media (max-width: 640px) {
+    .sales-overview {
+        gap: 18px;
+    }
+
+    .sales-overview__header {
+        align-items: flex-start;
+    }
+
+    .sales-overview__metrics {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
