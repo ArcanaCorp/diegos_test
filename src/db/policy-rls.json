@@ -1,0 +1,742 @@
+[
+    {
+        "schemaname": "public",
+        "tablename": "audit_logs",
+        "policyname": "Test audit logs select",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "true",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "audit_logs",
+        "policyname": "Users can insert audit logs",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(user_id = auth.uid())"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "audit_logs",
+        "policyname": "Users can view audit logs from their company",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "(company_id = get_my_company_id())",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "companies",
+        "policyname": "Admins can update their company",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "is_admin_of_company(id)",
+        "check_expression": "is_admin_of_company(id)"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "companies",
+        "policyname": "Users can view their company",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "is_user_in_company(id)",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_lots",
+        "policyname": "Inventory lots delete",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM (products pr\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((pr.id = inventory_lots.product_id) AND (pr.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying])::text[])))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_lots",
+        "policyname": "Inventory lots insert",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM (products pr\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((pr.id = inventory_lots.product_id) AND (pr.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying])::text[])))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_lots",
+        "policyname": "Inventory lots select",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM (products pr\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((pr.id = inventory_lots.product_id) AND (pr.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying, 'produccion'::character varying])::text[])))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_lots",
+        "policyname": "Inventory lots update",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM (products pr\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((pr.id = inventory_lots.product_id) AND (pr.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying, 'produccion'::character varying])::text[])))))",
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM (products pr\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((pr.id = inventory_lots.product_id) AND (pr.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying, 'produccion'::character varying])::text[])))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_purchase_items",
+        "policyname": "Inventory purchase items delete",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM (inventory_purchases ip\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((ip.id = inventory_purchase_items.purchase_id) AND (ip.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying])::text[])))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_purchase_items",
+        "policyname": "Inventory purchase items insert",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM (inventory_purchases ip\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((ip.id = inventory_purchase_items.purchase_id) AND (ip.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying])::text[])))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_purchase_items",
+        "policyname": "Inventory purchase items select",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM (inventory_purchases ip\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((ip.id = inventory_purchase_items.purchase_id) AND (ip.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying, 'produccion'::character varying])::text[])))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_purchase_items",
+        "policyname": "Inventory purchase items update",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM (inventory_purchases ip\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((ip.id = inventory_purchase_items.purchase_id) AND (ip.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying, 'produccion'::character varying])::text[])))))",
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM (inventory_purchases ip\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((ip.id = inventory_purchase_items.purchase_id) AND (ip.company_id = p.company_id))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_purchase_payments",
+        "policyname": "Inventory purchase payments delete",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM (inventory_purchases ip\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((ip.id = inventory_purchase_payments.purchase_id) AND (ip.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying])::text[])))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_purchase_payments",
+        "policyname": "Inventory purchase payments insert",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "((created_by = auth.uid()) AND (EXISTS ( SELECT 1\n   FROM (inventory_purchases ip\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((ip.id = inventory_purchase_payments.purchase_id) AND (ip.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying])::text[]))))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_purchase_payments",
+        "policyname": "Inventory purchase payments select",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM (inventory_purchases ip\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((ip.id = inventory_purchase_payments.purchase_id) AND (ip.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying, 'produccion'::character varying])::text[])))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_purchase_payments",
+        "policyname": "Inventory purchase payments update",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM (inventory_purchases ip\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((ip.id = inventory_purchase_payments.purchase_id) AND (ip.company_id = p.company_id) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying, 'produccion'::character varying])::text[])))))",
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM (inventory_purchases ip\n     JOIN profiles p ON ((p.id = auth.uid())))\n  WHERE ((ip.id = inventory_purchase_payments.purchase_id) AND (ip.company_id = p.company_id))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_purchases",
+        "policyname": "Inventory purchases delete",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "((company_id = ( SELECT p.company_id\n   FROM profiles p\n  WHERE (p.id = auth.uid())\n LIMIT 1)) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying])::text[]))))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_purchases",
+        "policyname": "Inventory purchases insert",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "((company_id = ( SELECT p.company_id\n   FROM profiles p\n  WHERE (p.id = auth.uid())\n LIMIT 1)) AND (created_by = auth.uid()) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying])::text[]))))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_purchases",
+        "policyname": "Inventory purchases select",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "((company_id = ( SELECT p.company_id\n   FROM profiles p\n  WHERE (p.id = auth.uid())\n LIMIT 1)) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying, 'produccion'::character varying])::text[]))))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "inventory_purchases",
+        "policyname": "Inventory purchases update",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "((company_id = ( SELECT p.company_id\n   FROM profiles p\n  WHERE (p.id = auth.uid())\n LIMIT 1)) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying, 'produccion'::character varying])::text[]))))))",
+        "check_expression": "(company_id = ( SELECT p.company_id\n   FROM profiles p\n  WHERE (p.id = auth.uid())\n LIMIT 1))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "notifications",
+        "policyname": "Users can read own notifications",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "(user_id = auth.uid())",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "notifications",
+        "policyname": "Users can update own notifications",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(user_id = auth.uid())",
+        "check_expression": "(user_id = auth.uid())"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "order_items",
+        "policyname": "order_items_insert",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM orders o\n  WHERE ((o.id = order_items.order_id) AND (o.company_id = get_my_company_id()) AND (o.user_id = auth.uid()))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "order_items",
+        "policyname": "order_items_update",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM orders o\n  WHERE ((o.id = order_items.order_id) AND (o.company_id = get_my_company_id()) AND (get_my_role_name() = ANY (ARRAY['Administrador'::text, 'Almacén'::text])))))",
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM orders o\n  WHERE ((o.id = order_items.order_id) AND (o.company_id = get_my_company_id()))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "orders",
+        "policyname": "orders_select_company",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND (p.company_id = orders.company_id))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "payment_methods",
+        "policyname": "Admins can create payment methods",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "is_admin_of_company(company_id)"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "payment_methods",
+        "policyname": "Admins can delete payment methods",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "is_admin_of_company(company_id)",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "payment_methods",
+        "policyname": "Admins can update payment methods",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "is_admin_of_company(company_id)",
+        "check_expression": "is_admin_of_company(company_id)"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "payment_methods",
+        "policyname": "Authenticated users can view payment methods",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "true",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_categories",
+        "policyname": "Authenticated users can read product categories",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "true",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_categories",
+        "policyname": "Authorized users can create product categories",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_categories",
+        "policyname": "Authorized users can delete product categories",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_categories",
+        "policyname": "Authorized users can update product categories",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_stocks",
+        "policyname": "Authenticated users can read product stocks",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "true",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_stocks",
+        "policyname": "Authorized users can create product stocks",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_stocks",
+        "policyname": "Authorized users can delete product stocks",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_stocks",
+        "policyname": "Authorized users can update product stocks",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_transfer_items",
+        "policyname": "Authenticated users can read product transfer items",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "true",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_transfer_items",
+        "policyname": "Authorized users can create product transfer items",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_transfer_items",
+        "policyname": "Authorized users can delete product transfer items",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_transfer_items",
+        "policyname": "Authorized users can update product transfer items",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_transfers",
+        "policyname": "Authenticated users can read product transfers",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "true",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_transfers",
+        "policyname": "Authorized users can create product transfers",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_transfers",
+        "policyname": "Authorized users can delete product transfers",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "product_transfers",
+        "policyname": "Authorized users can update product transfers",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "products",
+        "policyname": "Authenticated users can read products",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "true",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "products",
+        "policyname": "Authorized users can create products",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "products",
+        "policyname": "Authorized users can delete products",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "products",
+        "policyname": "Authorized users can update products",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "profiles",
+        "policyname": "Admins can view profiles from their company",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "is_admin_of_company(company_id)",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "profiles",
+        "policyname": "Users can update their own profile",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(id = auth.uid())",
+        "check_expression": "(id = auth.uid())"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "profiles",
+        "policyname": "Users can view their own profile",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "(id = auth.uid())",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "sale_items",
+        "policyname": "Authenticated users can read sale items",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "true",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "sale_items",
+        "policyname": "Authorized users can create sale items",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'ventas'::character varying])::text[])))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "sale_items",
+        "policyname": "Authorized users can delete sale items",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "sale_items",
+        "policyname": "Authorized users can update sale items",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "sale_payments",
+        "policyname": "Authenticated users can read sale payments",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "true",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "sale_payments",
+        "policyname": "Authorized users can create sale payments",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'ventas'::character varying])::text[])))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "sale_payments",
+        "policyname": "Authorized users can delete sale payments",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "sale_payments",
+        "policyname": "Authorized users can update sale payments",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "sales",
+        "policyname": "Authenticated users can read sales",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "true",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "sales",
+        "policyname": "Authorized users can create sales",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'ventas'::character varying])::text[])))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "sales",
+        "policyname": "Authorized users can delete sales",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "sales",
+        "policyname": "Authorized users can update sales",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))",
+        "check_expression": "(EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = 'admin'::text))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "store_products",
+        "policyname": "store_products_select_company",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "(EXISTS ( SELECT 1\n   FROM (profiles p\n     JOIN stores s ON ((s.company_id = p.company_id)))\n  WHERE ((p.id = auth.uid()) AND (p.is_active = true) AND (s.id = store_products.store_id))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "stores",
+        "policyname": "Users can create stores for their company",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "(company_id = get_my_company_id())"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "stores",
+        "policyname": "Users can delete stores from their company",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "(company_id = get_my_company_id())",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "stores",
+        "policyname": "Users can update stores from their company",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "(company_id = get_my_company_id())",
+        "check_expression": "(company_id = get_my_company_id())"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "stores",
+        "policyname": "Users can view stores from their company",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "(company_id = get_my_company_id())",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "suppliers",
+        "policyname": "Inventory suppliers delete",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "DELETE",
+        "using_expression": "((company_id = ( SELECT p.company_id\n   FROM profiles p\n  WHERE (p.id = auth.uid())\n LIMIT 1)) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying])::text[]))))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "suppliers",
+        "policyname": "Inventory suppliers insert",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "INSERT",
+        "using_expression": null,
+        "check_expression": "((company_id = ( SELECT p.company_id\n   FROM profiles p\n  WHERE (p.id = auth.uid())\n LIMIT 1)) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying])::text[]))))))"
+    },
+    {
+        "schemaname": "public",
+        "tablename": "suppliers",
+        "policyname": "Inventory suppliers select",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "using_expression": "((company_id = ( SELECT p.company_id\n   FROM profiles p\n  WHERE (p.id = auth.uid())\n LIMIT 1)) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying, 'produccion'::character varying])::text[]))))))",
+        "check_expression": null
+    },
+    {
+        "schemaname": "public",
+        "tablename": "suppliers",
+        "policyname": "Inventory suppliers update",
+        "permissive": "PERMISSIVE",
+        "roles": "{authenticated}",
+        "cmd": "UPDATE",
+        "using_expression": "((company_id = ( SELECT p.company_id\n   FROM profiles p\n  WHERE (p.id = auth.uid())\n LIMIT 1)) AND (EXISTS ( SELECT 1\n   FROM profiles p\n  WHERE ((p.id = auth.uid()) AND ((p.role)::text = ANY ((ARRAY['admin'::character varying, 'almacen'::character varying, 'produccion'::character varying])::text[]))))))",
+        "check_expression": "(company_id = ( SELECT p.company_id\n   FROM profiles p\n  WHERE (p.id = auth.uid())\n LIMIT 1))"
+    }
+]

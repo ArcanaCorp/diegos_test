@@ -1,0 +1,702 @@
+[
+    {
+        "routine_schema": "auth",
+        "routine_name": "email",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "auth",
+        "routine_name": "jwt",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "auth",
+        "routine_name": "jwt",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "auth",
+        "routine_name": "role",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "auth",
+        "routine_name": "uid",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "armor",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "armor",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "armor",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "armor",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "armor",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "armor",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "crypt",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "crypt",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "crypt",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "dearmor",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "dearmor",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "dearmor",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "decrypt",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "decrypt",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "decrypt",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "decrypt_iv",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "decrypt_iv",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "decrypt_iv",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "digest",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "digest",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "digest",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "digest",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "digest",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "digest",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "encrypt",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "encrypt",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "encrypt",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "encrypt_iv",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "encrypt_iv",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "encrypt_iv",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "gen_random_bytes",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "gen_random_bytes",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "gen_random_bytes",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "gen_random_uuid",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "gen_random_uuid",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "gen_random_uuid",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "gen_salt",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "gen_salt",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "gen_salt",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "gen_salt",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "gen_salt",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "gen_salt",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "grant_pg_cron_access",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "grant_pg_graphql_access",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "grant_pg_graphql_access",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "grant_pg_net_access",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "hmac",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "hmac",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "hmac",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "hmac",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "hmac",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "hmac",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pg_stat_statements",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pg_stat_statements",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pg_stat_statements",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pg_stat_statements_info",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pg_stat_statements_info",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pg_stat_statements_info",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pg_stat_statements_reset",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pg_stat_statements_reset",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_armor_headers",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_armor_headers",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_armor_headers",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_key_id",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_key_id",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_key_id",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt_bytea",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt_bytea",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt_bytea",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt_bytea",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt_bytea",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt_bytea",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt_bytea",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt_bytea",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_decrypt_bytea",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_encrypt",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_encrypt",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_encrypt",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_encrypt",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_encrypt",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_encrypt",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_encrypt_bytea",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_encrypt_bytea",
+        "grantee": "PUBLIC",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_encrypt_bytea",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_encrypt_bytea",
+        "grantee": "dashboard_user",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "NO"
+    },
+    {
+        "routine_schema": "extensions",
+        "routine_name": "pgp_pub_encrypt_bytea",
+        "grantee": "postgres",
+        "privilege_type": "EXECUTE",
+        "is_grantable": "YES"
+    }
+]

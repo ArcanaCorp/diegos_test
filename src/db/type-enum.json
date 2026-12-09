@@ -1,0 +1,554 @@
+[
+    {
+        "schema_name": "auth",
+        "type_name": "aal_level",
+        "type_kind": "e",
+        "type_definition": "aal1, aal2, aal3"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "audit_log_entries",
+        "type_kind": "c",
+        "type_definition": "auth.audit_log_entries"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "code_challenge_method",
+        "type_kind": "e",
+        "type_definition": "s256, plain"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "custom_oauth_providers",
+        "type_kind": "c",
+        "type_definition": "auth.custom_oauth_providers"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "factor_status",
+        "type_kind": "e",
+        "type_definition": "unverified, verified"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "factor_type",
+        "type_kind": "e",
+        "type_definition": "totp, webauthn, phone, recovery_code"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "flow_state",
+        "type_kind": "c",
+        "type_definition": "auth.flow_state"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "identities",
+        "type_kind": "c",
+        "type_definition": "auth.identities"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "instances",
+        "type_kind": "c",
+        "type_definition": "auth.instances"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "mfa_amr_claims",
+        "type_kind": "c",
+        "type_definition": "auth.mfa_amr_claims"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "mfa_challenges",
+        "type_kind": "c",
+        "type_definition": "auth.mfa_challenges"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "mfa_factors",
+        "type_kind": "c",
+        "type_definition": "auth.mfa_factors"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "mfa_recovery_code_sets",
+        "type_kind": "c",
+        "type_definition": "auth.mfa_recovery_code_sets"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "mfa_recovery_codes",
+        "type_kind": "c",
+        "type_definition": "auth.mfa_recovery_codes"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "oauth_authorization_status",
+        "type_kind": "e",
+        "type_definition": "pending, approved, denied, expired"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "oauth_authorizations",
+        "type_kind": "c",
+        "type_definition": "auth.oauth_authorizations"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "oauth_client_states",
+        "type_kind": "c",
+        "type_definition": "auth.oauth_client_states"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "oauth_client_type",
+        "type_kind": "e",
+        "type_definition": "public, confidential"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "oauth_clients",
+        "type_kind": "c",
+        "type_definition": "auth.oauth_clients"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "oauth_consents",
+        "type_kind": "c",
+        "type_definition": "auth.oauth_consents"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "oauth_registration_type",
+        "type_kind": "e",
+        "type_definition": "dynamic, manual"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "oauth_response_type",
+        "type_kind": "e",
+        "type_definition": "code"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "one_time_token_type",
+        "type_kind": "e",
+        "type_definition": "confirmation_token, reauthentication_token, recovery_token, email_change_token_new, email_change_token_current, phone_change_token"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "one_time_tokens",
+        "type_kind": "c",
+        "type_definition": "auth.one_time_tokens"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "refresh_tokens",
+        "type_kind": "c",
+        "type_definition": "auth.refresh_tokens"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "saml_providers",
+        "type_kind": "c",
+        "type_definition": "auth.saml_providers"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "saml_relay_states",
+        "type_kind": "c",
+        "type_definition": "auth.saml_relay_states"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "schema_migrations",
+        "type_kind": "c",
+        "type_definition": "auth.schema_migrations"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "scim_tokens",
+        "type_kind": "c",
+        "type_definition": "auth.scim_tokens"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "scim_users",
+        "type_kind": "c",
+        "type_definition": "auth.scim_users"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "sessions",
+        "type_kind": "c",
+        "type_definition": "auth.sessions"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "sso_domains",
+        "type_kind": "c",
+        "type_definition": "auth.sso_domains"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "sso_providers",
+        "type_kind": "c",
+        "type_definition": "auth.sso_providers"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "users",
+        "type_kind": "c",
+        "type_definition": "auth.users"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "webauthn_challenges",
+        "type_kind": "c",
+        "type_definition": "auth.webauthn_challenges"
+    },
+    {
+        "schema_name": "auth",
+        "type_name": "webauthn_credentials",
+        "type_kind": "c",
+        "type_definition": "auth.webauthn_credentials"
+    },
+    {
+        "schema_name": "extensions",
+        "type_name": "pg_stat_statements",
+        "type_kind": "c",
+        "type_definition": "pg_stat_statements"
+    },
+    {
+        "schema_name": "extensions",
+        "type_name": "pg_stat_statements_info",
+        "type_kind": "c",
+        "type_definition": "pg_stat_statements_info"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "audit_logs",
+        "type_kind": "c",
+        "type_definition": "audit_logs"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "companies",
+        "type_kind": "c",
+        "type_definition": "companies"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "inventory_lots",
+        "type_kind": "c",
+        "type_definition": "inventory_lots"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "inventory_movement_lots",
+        "type_kind": "c",
+        "type_definition": "inventory_movement_lots"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "inventory_movements",
+        "type_kind": "c",
+        "type_definition": "inventory_movements"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "inventory_purchase_items",
+        "type_kind": "c",
+        "type_definition": "inventory_purchase_items"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "inventory_purchase_payments",
+        "type_kind": "c",
+        "type_definition": "inventory_purchase_payments"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "inventory_purchases",
+        "type_kind": "c",
+        "type_definition": "inventory_purchases"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "notification_preferences",
+        "type_kind": "c",
+        "type_definition": "notification_preferences"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "notifications",
+        "type_kind": "c",
+        "type_definition": "notifications"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "order_items",
+        "type_kind": "c",
+        "type_definition": "order_items"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "orders",
+        "type_kind": "c",
+        "type_definition": "orders"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "payment_methods",
+        "type_kind": "c",
+        "type_definition": "payment_methods"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "product_categories",
+        "type_kind": "c",
+        "type_definition": "product_categories"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "product_stocks",
+        "type_kind": "c",
+        "type_definition": "product_stocks"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "product_transfer_items",
+        "type_kind": "c",
+        "type_definition": "product_transfer_items"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "product_transfers",
+        "type_kind": "c",
+        "type_definition": "product_transfers"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "products",
+        "type_kind": "c",
+        "type_definition": "products"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "profiles",
+        "type_kind": "c",
+        "type_definition": "profiles"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "push_subscriptions",
+        "type_kind": "c",
+        "type_definition": "push_subscriptions"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "sale_items",
+        "type_kind": "c",
+        "type_definition": "sale_items"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "sale_payments",
+        "type_kind": "c",
+        "type_definition": "sale_payments"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "sales",
+        "type_kind": "c",
+        "type_definition": "sales"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "store_products",
+        "type_kind": "c",
+        "type_definition": "store_products"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "stores",
+        "type_kind": "c",
+        "type_definition": "stores"
+    },
+    {
+        "schema_name": "public",
+        "type_name": "suppliers",
+        "type_kind": "c",
+        "type_definition": "suppliers"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "action",
+        "type_kind": "e",
+        "type_definition": "INSERT, UPDATE, DELETE, TRUNCATE, ERROR"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "equality_op",
+        "type_kind": "e",
+        "type_definition": "eq, neq, lt, lte, gt, gte, in, like, ilike, is, match, imatch, isdistinct"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "messages",
+        "type_kind": "c",
+        "type_definition": "realtime.messages"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "messages_2026_09_12",
+        "type_kind": "c",
+        "type_definition": "realtime.messages_2026_09_12"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "messages_2026_09_13",
+        "type_kind": "c",
+        "type_definition": "realtime.messages_2026_09_13"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "messages_2026_09_14",
+        "type_kind": "c",
+        "type_definition": "realtime.messages_2026_09_14"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "messages_2026_09_15",
+        "type_kind": "c",
+        "type_definition": "realtime.messages_2026_09_15"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "messages_2026_09_16",
+        "type_kind": "c",
+        "type_definition": "realtime.messages_2026_09_16"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "messages_2026_09_17",
+        "type_kind": "c",
+        "type_definition": "realtime.messages_2026_09_17"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "messages_2026_09_18",
+        "type_kind": "c",
+        "type_definition": "realtime.messages_2026_09_18"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "schema_migrations",
+        "type_kind": "c",
+        "type_definition": "realtime.schema_migrations"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "subscription",
+        "type_kind": "c",
+        "type_definition": "realtime.subscription"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "user_defined_filter",
+        "type_kind": "c",
+        "type_definition": "realtime.user_defined_filter"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "wal_column",
+        "type_kind": "c",
+        "type_definition": "realtime.wal_column"
+    },
+    {
+        "schema_name": "realtime",
+        "type_name": "wal_rls",
+        "type_kind": "c",
+        "type_definition": "realtime.wal_rls"
+    },
+    {
+        "schema_name": "storage",
+        "type_name": "bucket_lifecycle_states",
+        "type_kind": "c",
+        "type_definition": "storage.bucket_lifecycle_states"
+    },
+    {
+        "schema_name": "storage",
+        "type_name": "buckets",
+        "type_kind": "c",
+        "type_definition": "storage.buckets"
+    },
+    {
+        "schema_name": "storage",
+        "type_name": "buckets_analytics",
+        "type_kind": "c",
+        "type_definition": "storage.buckets_analytics"
+    },
+    {
+        "schema_name": "storage",
+        "type_name": "buckets_vectors",
+        "type_kind": "c",
+        "type_definition": "storage.buckets_vectors"
+    },
+    {
+        "schema_name": "storage",
+        "type_name": "buckettype",
+        "type_kind": "e",
+        "type_definition": "STANDARD, ANALYTICS, VECTOR"
+    },
+    {
+        "schema_name": "storage",
+        "type_name": "lifecycle_abandoned_artifacts",
+        "type_kind": "c",
+        "type_definition": "storage.lifecycle_abandoned_artifacts"
+    },
+    {
+        "schema_name": "storage",
+        "type_name": "migrations",
+        "type_kind": "c",
+        "type_definition": "storage.migrations"
+    },
+    {
+        "schema_name": "storage",
+        "type_name": "objects",
+        "type_kind": "c",
+        "type_definition": "storage.objects"
+    },
+    {
+        "schema_name": "storage",
+        "type_name": "s3_multipart_uploads",
+        "type_kind": "c",
+        "type_definition": "storage.s3_multipart_uploads"
+    },
+    {
+        "schema_name": "storage",
+        "type_name": "s3_multipart_uploads_parts",
+        "type_kind": "c",
+        "type_definition": "storage.s3_multipart_uploads_parts"
+    },
+    {
+        "schema_name": "storage",
+        "type_name": "vector_indexes",
+        "type_kind": "c",
+        "type_definition": "storage.vector_indexes"
+    },
+    {
+        "schema_name": "vault",
+        "type_name": "decrypted_secrets",
+        "type_kind": "c",
+        "type_definition": "vault.decrypted_secrets"
+    },
+    {
+        "schema_name": "vault",
+        "type_name": "secrets",
+        "type_kind": "c",
+        "type_definition": "vault.secrets"
+    }
+]

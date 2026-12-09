@@ -1,0 +1,411 @@
+-- WARNING: This schema is for context only and is not meant to be run.
+-- Table order and constraints may not be valid for execution.
+
+CREATE TABLE public.companies (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    business_name text NOT NULL,
+    trade_name text NOT NULL,
+    document_number character varying,
+    company_type text,
+    address text,
+    phone character varying,
+    email text,
+    website text,
+    logo_url text,
+    is_active boolean DEFAULT true,
+    created_at timestamp with time zone DEFAULT now(),
+    updated_at timestamp with time zone DEFAULT now(),
+    CONSTRAINT companies_pkey PRIMARY KEY (id)
+);
+CREATE TABLE public.profiles (
+    id uuid NOT NULL,
+    company_id uuid,
+    full_name text NOT NULL,
+    phone character varying,
+    email text,
+    is_active boolean DEFAULT true,
+    created_at timestamp with time zone DEFAULT now(),
+    updated_at timestamp with time zone DEFAULT now(),
+    role character varying CHECK (role::text = ANY (ARRAY['admin'::character varying, 'almacen'::character varying, 'produccion'::character varying, 'ventas'::character varying]::text[])),
+    store_id uuid,
+    CONSTRAINT profiles_pkey PRIMARY KEY (id),
+    CONSTRAINT profiles_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id),
+    CONSTRAINT profiles_company_id_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id),
+    CONSTRAINT profiles_store_id_fkey FOREIGN KEY (store_id) REFERENCES public.stores(id)
+);
+CREATE TABLE public.stores (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    name character varying NOT NULL,
+    code character varying,
+    address text,
+    phone character varying,
+    manager_id uuid,
+    is_main boolean DEFAULT false,
+    is_active boolean DEFAULT true,
+    created_at timestamp with time zone DEFAULT now(),
+    updated_at timestamp with time zone DEFAULT now(),
+    opening_time time without time zone,
+    closing_time time without time zone,
+    CONSTRAINT stores_pkey PRIMARY KEY (id),
+    CONSTRAINT stores_company_id_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id),
+    CONSTRAINT stores_manager_id_fkey FOREIGN KEY (manager_id) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.payment_methods (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    name character varying NOT NULL,
+    type character varying NOT NULL,
+    description text,
+    is_active boolean DEFAULT true,
+    created_at timestamp with time zone DEFAULT now(),
+    updated_at timestamp with time zone DEFAULT now(),
+    CONSTRAINT payment_methods_pkey PRIMARY KEY (id),
+    CONSTRAINT payment_methods_company_id_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id)
+);
+CREATE TABLE public.audit_logs (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    company_id uuid,
+    user_id uuid,
+    action character varying NOT NULL,
+    module character varying NOT NULL,
+    entity character varying,
+    entity_id uuid,
+    description text,
+    metadata jsonb DEFAULT '{}'::jsonb,
+    ip_address inet,
+    user_agent text,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT audit_logs_pkey PRIMARY KEY (id),
+    CONSTRAINT audit_logs_company_id_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id),
+    CONSTRAINT audit_logs_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.product_categories (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    name text NOT NULL,
+    description text,
+    is_active boolean NOT NULL DEFAULT true,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    updated_at timestamp with time zone NOT NULL DEFAULT now(),
+    company_id uuid NOT NULL,
+    CONSTRAINT product_categories_pkey PRIMARY KEY (id),
+    CONSTRAINT product_categories_company_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id)
+);
+CREATE TABLE public.products (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    sku text NOT NULL DEFAULT generate_product_sku() UNIQUE,
+    name text NOT NULL,
+    description text,
+    category_id uuid,
+    product_type text NOT NULL DEFAULT 'finished_product'::text CHECK (product_type = ANY (ARRAY['finished_product'::text, 'ingredient'::text, 'supplies'::text, 'service'::text])),
+    unit_type text NOT NULL DEFAULT 'unidad'::text CHECK (unit_type = ANY (ARRAY['unidad'::text, 'kg'::text, 'g'::text, 'litro'::text, 'ml'::text, 'metro'::text, 'paquete'::text, 'docena'::text])),
+    unit_weight numeric,
+    unit_measure text,
+    allow_fraction boolean NOT NULL DEFAULT false,
+    price_unit numeric NOT NULL DEFAULT 0,
+    price_dozen numeric,
+    cost_price numeric,
+    track_inventory boolean NOT NULL DEFAULT true,
+    image_url text,
+    is_active boolean NOT NULL DEFAULT true,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    updated_at timestamp with time zone NOT NULL DEFAULT now(),
+    company_id uuid NOT NULL,
+    is_perishable boolean DEFAULT false,
+    requires_expiration_date boolean DEFAULT false,
+    created_by uuid,
+    origin_store_id uuid,
+    CONSTRAINT products_pkey PRIMARY KEY (id),
+    CONSTRAINT products_company_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id),
+    CONSTRAINT products_category_id_fkey FOREIGN KEY (category_id) REFERENCES public.product_categories(id),
+    CONSTRAINT products_created_by_fkey FOREIGN KEY (created_by) REFERENCES auth.users(id),
+    CONSTRAINT products_origin_store_id_fkey FOREIGN KEY (origin_store_id) REFERENCES public.stores(id)
+);
+CREATE TABLE public.sales (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    store_id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    customer_name character varying,
+    customer_whatsapp character varying,
+    customer_dni character varying,
+    payment_method_id uuid,
+    subtotal numeric NOT NULL DEFAULT 0 CHECK (subtotal >= 0::numeric),
+    total numeric NOT NULL DEFAULT 0 CHECK (total >= 0::numeric),
+    status character varying NOT NULL DEFAULT 'completed'::character varying CHECK (status::text = ANY (ARRAY['pending'::character varying, 'completed'::character varying, 'cancelled'::character varying]::text[])),
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    updated_at timestamp with time zone NOT NULL DEFAULT now(),
+    payment_type character varying NOT NULL DEFAULT 'full'::character varying CHECK (payment_type::text = ANY (ARRAY['full'::character varying, 'partial'::character varying]::text[])),
+    code character varying UNIQUE,
+    CONSTRAINT sales_pkey PRIMARY KEY (id),
+    CONSTRAINT sales_company_id_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id),
+    CONSTRAINT sales_store_id_fkey FOREIGN KEY (store_id) REFERENCES public.stores(id),
+    CONSTRAINT sales_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id),
+    CONSTRAINT sales_payment_method_id_fkey FOREIGN KEY (payment_method_id) REFERENCES public.payment_methods(id)
+);
+CREATE TABLE public.sale_items (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    sale_id uuid NOT NULL,
+    product_id uuid NOT NULL,
+    product_sku text NOT NULL,
+    product_name text NOT NULL,
+    quantity numeric NOT NULL DEFAULT 1 CHECK (quantity > 0::numeric),
+    unit_price numeric NOT NULL DEFAULT 0 CHECK (unit_price >= 0::numeric),
+    subtotal numeric NOT NULL DEFAULT 0 CHECK (subtotal >= 0::numeric),
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    cost_price numeric,
+    CONSTRAINT sale_items_pkey PRIMARY KEY (id),
+    CONSTRAINT sale_items_sale_id_fkey FOREIGN KEY (sale_id) REFERENCES public.sales(id),
+    CONSTRAINT sale_items_product_id_fkey FOREIGN KEY (product_id) REFERENCES public.products(id)
+);
+CREATE TABLE public.sale_payments (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    sale_id uuid NOT NULL,
+    payment_method_id uuid NOT NULL,
+    amount numeric NOT NULL DEFAULT 0 CHECK (amount > 0::numeric),
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT sale_payments_pkey PRIMARY KEY (id),
+    CONSTRAINT sale_payments_sale_id_fkey FOREIGN KEY (sale_id) REFERENCES public.sales(id),
+    CONSTRAINT sale_payments_payment_method_id_fkey FOREIGN KEY (payment_method_id) REFERENCES public.payment_methods(id)
+);
+CREATE TABLE public.notifications (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    user_id uuid NOT NULL,
+    type character varying NOT NULL,
+    title character varying NOT NULL,
+    message text,
+    entity_type character varying,
+    entity_id uuid,
+    data jsonb NOT NULL DEFAULT '{}'::jsonb,
+    is_read boolean NOT NULL DEFAULT false,
+    read_at timestamp with time zone,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT notifications_pkey PRIMARY KEY (id),
+    CONSTRAINT notifications_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.push_subscriptions (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    user_id uuid NOT NULL,
+    endpoint text NOT NULL UNIQUE,
+    p256dh text NOT NULL,
+    auth text NOT NULL,
+    user_agent text,
+    is_active boolean NOT NULL DEFAULT true,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    updated_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT push_subscriptions_pkey PRIMARY KEY (id),
+    CONSTRAINT push_subscriptions_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.suppliers (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    name character varying NOT NULL,
+    document_type character varying,
+    document_number character varying,
+    contact_name character varying,
+    phone character varying,
+    whatsapp character varying,
+    email character varying,
+    address text,
+    notes text,
+    is_active boolean NOT NULL DEFAULT true,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    updated_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT suppliers_pkey PRIMARY KEY (id),
+    CONSTRAINT suppliers_company_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id)
+);
+CREATE TABLE public.inventory_purchases (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    supplier_id uuid NOT NULL,
+    code character varying,
+    purchase_date timestamp with time zone NOT NULL DEFAULT now(),
+    subtotal numeric NOT NULL DEFAULT 0,
+    total numeric NOT NULL DEFAULT 0 CHECK (total >= 0::numeric),
+    payment_type character varying NOT NULL DEFAULT 'full'::character varying CHECK (payment_type::text = ANY (ARRAY['full'::character varying, 'partial'::character varying, 'credit'::character varying]::text[])),
+    payment_status character varying NOT NULL DEFAULT 'paid'::character varying CHECK (payment_status::text = ANY (ARRAY['paid'::character varying, 'partial'::character varying, 'pending'::character varying, 'overdue'::character varying]::text[])),
+    credit_due_date date,
+    notes text,
+    created_by uuid NOT NULL,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    updated_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT inventory_purchases_pkey PRIMARY KEY (id),
+    CONSTRAINT inventory_purchases_company_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id),
+    CONSTRAINT inventory_purchases_supplier_fkey FOREIGN KEY (supplier_id) REFERENCES public.suppliers(id),
+    CONSTRAINT inventory_purchases_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.inventory_purchase_items (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    purchase_id uuid NOT NULL,
+    quantity numeric NOT NULL CHECK (quantity > 0::numeric),
+    unit_cost numeric NOT NULL CHECK (unit_cost >= 0::numeric),
+    total_cost numeric NOT NULL CHECK (total_cost >= 0::numeric),
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    product_id uuid NOT NULL,
+    CONSTRAINT inventory_purchase_items_pkey PRIMARY KEY (id),
+    CONSTRAINT inventory_purchase_items_purchase_fkey FOREIGN KEY (purchase_id) REFERENCES public.inventory_purchases(id),
+    CONSTRAINT inventory_purchase_items_product_fkey FOREIGN KEY (product_id) REFERENCES public.products(id)
+);
+CREATE TABLE public.inventory_purchase_payments (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    purchase_id uuid NOT NULL,
+    payment_method_id uuid,
+    amount numeric NOT NULL CHECK (amount > 0::numeric),
+    payment_date timestamp with time zone NOT NULL DEFAULT now(),
+    reference character varying,
+    notes text,
+    created_by uuid NOT NULL,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT inventory_purchase_payments_pkey PRIMARY KEY (id),
+    CONSTRAINT inventory_purchase_payments_purchase_fkey FOREIGN KEY (purchase_id) REFERENCES public.inventory_purchases(id),
+    CONSTRAINT inventory_purchase_payments_payment_method_fkey FOREIGN KEY (payment_method_id) REFERENCES public.payment_methods(id),
+    CONSTRAINT inventory_purchase_payments_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.inventory_lots (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    purchase_id uuid,
+    lot_number character varying,
+    quantity_received numeric NOT NULL CHECK (quantity_received > 0::numeric),
+    quantity_remaining numeric NOT NULL CHECK (quantity_remaining >= 0::numeric),
+    unit_cost numeric NOT NULL CHECK (unit_cost >= 0::numeric),
+    manufacturing_date date,
+    expiration_date date,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    updated_at timestamp with time zone NOT NULL DEFAULT now(),
+    product_id uuid NOT NULL,
+    CONSTRAINT inventory_lots_pkey PRIMARY KEY (id),
+    CONSTRAINT inventory_lots_purchase_fkey FOREIGN KEY (purchase_id) REFERENCES public.inventory_purchases(id),
+    CONSTRAINT inventory_lots_product_fkey FOREIGN KEY (product_id) REFERENCES public.products(id)
+);
+CREATE TABLE public.inventory_movements (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    inventory_lot_id uuid,
+    movement_type character varying NOT NULL CHECK (movement_type::text = ANY (ARRAY['entry'::character varying, 'exit'::character varying]::text[])),
+    quantity numeric NOT NULL CHECK (quantity > 0::numeric),
+    unit_cost numeric CHECK (unit_cost IS NULL OR unit_cost >= 0::numeric),
+    stock_before numeric NOT NULL CHECK (stock_before >= 0::numeric),
+    stock_after numeric NOT NULL CHECK (stock_after >= 0::numeric),
+    reason character varying CHECK (reason IS NULL OR (reason::text = ANY (ARRAY['purchase'::character varying, 'adjustment'::character varying, 'return'::character varying, 'initial_stock'::character varying, 'production'::character varying, 'sale'::character varying, 'damaged'::character varying, 'expired'::character varying, 'internal_use'::character varying, 'other'::character varying]::text[]))),
+    notes text,
+    created_by uuid NOT NULL,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    product_id uuid NOT NULL,
+    CONSTRAINT inventory_movements_pkey PRIMARY KEY (id),
+    CONSTRAINT inventory_movements_company_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id),
+    CONSTRAINT inventory_movements_lot_fkey FOREIGN KEY (inventory_lot_id) REFERENCES public.inventory_lots(id),
+    CONSTRAINT inventory_movements_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.profiles(id),
+    CONSTRAINT inventory_movements_product_fkey FOREIGN KEY (product_id) REFERENCES public.products(id)
+);
+CREATE TABLE public.inventory_movement_lots (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    movement_id uuid NOT NULL,
+    inventory_lot_id uuid NOT NULL,
+    quantity numeric NOT NULL CHECK (quantity > 0::numeric),
+    unit_cost numeric NOT NULL CHECK (unit_cost >= 0::numeric),
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT inventory_movement_lots_pkey PRIMARY KEY (id),
+    CONSTRAINT inventory_movement_lots_movement_fkey FOREIGN KEY (movement_id) REFERENCES public.inventory_movements(id),
+    CONSTRAINT inventory_movement_lots_lot_fkey FOREIGN KEY (inventory_lot_id) REFERENCES public.inventory_lots(id)
+);
+CREATE TABLE public.store_products (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    store_id uuid NOT NULL,
+    product_id uuid NOT NULL,
+    stock integer NOT NULL DEFAULT 0 CHECK (stock::numeric >= 0::numeric),
+    minimum_stock integer NOT NULL DEFAULT 0 CHECK (minimum_stock::numeric >= 0::numeric),
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    updated_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT store_products_pkey PRIMARY KEY (id),
+    CONSTRAINT store_products_store_fkey FOREIGN KEY (store_id) REFERENCES public.stores(id),
+    CONSTRAINT store_products_product_fkey FOREIGN KEY (product_id) REFERENCES public.products(id)
+);
+CREATE TABLE public.product_stocks (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    product_id uuid NOT NULL,
+    stock numeric NOT NULL DEFAULT 0 CHECK (stock >= 0::numeric),
+    minimum_stock numeric NOT NULL DEFAULT 0 CHECK (minimum_stock >= 0::numeric),
+    maximum_stock numeric,
+    average_cost numeric NOT NULL DEFAULT 0 CHECK (average_cost >= 0::numeric),
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    updated_at timestamp with time zone NOT NULL DEFAULT now(),
+    last_cost numeric,
+    last_purchase_at timestamp with time zone,
+    CONSTRAINT product_stocks_pkey PRIMARY KEY (id),
+    CONSTRAINT product_stocks_company_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id),
+    CONSTRAINT product_stocks_product_fkey FOREIGN KEY (product_id) REFERENCES public.products(id)
+);
+CREATE TABLE public.product_transfers (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    company_id uuid NOT NULL,
+    source_type character varying NOT NULL CHECK (source_type::text = ANY (ARRAY['central'::character varying, 'store'::character varying]::text[])),
+    source_store_id uuid,
+    destination_type character varying NOT NULL CHECK (destination_type::text = ANY (ARRAY['central'::character varying, 'store'::character varying]::text[])),
+    destination_store_id uuid,
+    status character varying NOT NULL DEFAULT 'completed'::character varying CHECK (status::text = ANY (ARRAY['pending'::character varying, 'completed'::character varying, 'cancelled'::character varying]::text[])),
+    notes text,
+    created_by uuid NOT NULL,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT product_transfers_pkey PRIMARY KEY (id),
+    CONSTRAINT product_transfers_company_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id),
+    CONSTRAINT product_transfers_source_store_fkey FOREIGN KEY (source_store_id) REFERENCES public.stores(id),
+    CONSTRAINT product_transfers_destination_store_fkey FOREIGN KEY (destination_store_id) REFERENCES public.stores(id),
+    CONSTRAINT product_transfers_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.product_transfer_items (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    transfer_id uuid NOT NULL,
+    product_id uuid NOT NULL,
+    quantity numeric NOT NULL CHECK (quantity > 0::numeric),
+    unit_cost numeric NOT NULL DEFAULT 0 CHECK (unit_cost >= 0::numeric),
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT product_transfer_items_pkey PRIMARY KEY (id),
+    CONSTRAINT product_transfer_items_transfer_fkey FOREIGN KEY (transfer_id) REFERENCES public.product_transfers(id),
+    CONSTRAINT product_transfer_items_product_fkey FOREIGN KEY (product_id) REFERENCES public.products(id)
+);
+CREATE TABLE public.orders (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    code character varying NOT NULL DEFAULT generate_order_code(),
+    company_id uuid NOT NULL,
+    user_id uuid NOT NULL,
+    store_id uuid,
+    status character varying NOT NULL DEFAULT 'pendiente'::character varying CHECK (status::text = ANY (ARRAY['pendiente'::character varying, 'en_produccion'::character varying, 'completado'::character varying]::text[])),
+    notes text,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    updated_at timestamp with time zone NOT NULL DEFAULT now(),
+    completed_at timestamp with time zone,
+    priority character varying NOT NULL DEFAULT 'normal'::character varying CHECK (priority::text = ANY (ARRAY['baja'::character varying, 'normal'::character varying, 'alta'::character varying, 'urgente'::character varying]::text[])),
+    due_date timestamp with time zone,
+    CONSTRAINT orders_pkey PRIMARY KEY (id),
+    CONSTRAINT orders_company_fkey FOREIGN KEY (company_id) REFERENCES public.companies(id),
+    CONSTRAINT orders_user_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id),
+    CONSTRAINT orders_store_fkey FOREIGN KEY (store_id) REFERENCES public.stores(id)
+);
+CREATE TABLE public.order_items (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    order_id uuid NOT NULL,
+    product_id uuid NOT NULL,
+    quantity numeric NOT NULL DEFAULT 1 CHECK (quantity > 0::numeric),
+    unit_price numeric CHECK (unit_price IS NULL OR unit_price >= 0::numeric),
+    notes text,
+    created_at timestamp with time zone NOT NULL DEFAULT now(),
+    CONSTRAINT order_items_pkey PRIMARY KEY (id),
+    CONSTRAINT order_items_order_fkey FOREIGN KEY (order_id) REFERENCES public.orders(id),
+    CONSTRAINT order_items_product_fkey FOREIGN KEY (product_id) REFERENCES public.products(id)
+);
+CREATE TABLE public.notification_preferences (
+    id uuid NOT NULL DEFAULT gen_random_uuid(),
+    user_id uuid NOT NULL UNIQUE,
+    low_stock boolean DEFAULT true,
+    sales boolean DEFAULT true,
+    production boolean DEFAULT true,
+    transfers boolean DEFAULT true,
+    users boolean DEFAULT false,
+    system boolean DEFAULT true,
+    email boolean DEFAULT false,
+    created_at timestamp with time zone DEFAULT now(),
+    updated_at timestamp with time zone DEFAULT now(),
+    CONSTRAINT notification_preferences_pkey PRIMARY KEY (id),
+    CONSTRAINT notification_preferences_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id)
+);

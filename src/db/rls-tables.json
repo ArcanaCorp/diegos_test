@@ -1,0 +1,446 @@
+[
+    {
+        "schema_name": "auth",
+        "table_name": "audit_log_entries",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "custom_oauth_providers",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "flow_state",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "identities",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "instances",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "mfa_amr_claims",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "mfa_challenges",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "mfa_factors",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "mfa_recovery_code_sets",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "mfa_recovery_codes",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "oauth_authorizations",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "oauth_client_states",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "oauth_clients",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "oauth_consents",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "one_time_tokens",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "refresh_tokens",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "saml_providers",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "saml_relay_states",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "schema_migrations",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "scim_tokens",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "scim_users",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "sessions",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "sso_domains",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "sso_providers",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "users",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "webauthn_challenges",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "auth",
+        "table_name": "webauthn_credentials",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "audit_logs",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "companies",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "inventory_lots",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "inventory_movement_lots",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "inventory_movements",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "inventory_purchase_items",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "inventory_purchase_payments",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "inventory_purchases",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "notification_preferences",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "notifications",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "order_items",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "orders",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "payment_methods",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "product_categories",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "product_stocks",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "product_transfer_items",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "product_transfers",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "products",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "profiles",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "push_subscriptions",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "sale_items",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "sale_payments",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "sales",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "store_products",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "stores",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "public",
+        "table_name": "suppliers",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "realtime",
+        "table_name": "messages",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "realtime",
+        "table_name": "messages_2026_09_12",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "realtime",
+        "table_name": "messages_2026_09_13",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "realtime",
+        "table_name": "messages_2026_09_14",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "realtime",
+        "table_name": "messages_2026_09_15",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "realtime",
+        "table_name": "messages_2026_09_16",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "realtime",
+        "table_name": "messages_2026_09_17",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "realtime",
+        "table_name": "messages_2026_09_18",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "realtime",
+        "table_name": "schema_migrations",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "realtime",
+        "table_name": "subscription",
+        "rls_enabled": false,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "bucket_lifecycle_states",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets_analytics",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets_vectors",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "lifecycle_abandoned_artifacts",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "migrations",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "objects",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "s3_multipart_uploads",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "s3_multipart_uploads_parts",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "vector_indexes",
+        "rls_enabled": true,
+        "rls_forced": false
+    },
+    {
+        "schema_name": "vault",
+        "table_name": "secrets",
+        "rls_enabled": false,
+        "rls_forced": false
+    }
+]

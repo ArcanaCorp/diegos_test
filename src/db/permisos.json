@@ -1,0 +1,702 @@
+[
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "audit_log_entries",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "audit_log_entries",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "audit_log_entries",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "audit_log_entries",
+        "privilege_type": "SELECT",
+        "is_grantable": "YES"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "audit_log_entries",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "audit_log_entries",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "audit_log_entries",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "custom_oauth_providers",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "custom_oauth_providers",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "custom_oauth_providers",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "custom_oauth_providers",
+        "privilege_type": "SELECT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "custom_oauth_providers",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "custom_oauth_providers",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "custom_oauth_providers",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "flow_state",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "flow_state",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "flow_state",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "flow_state",
+        "privilege_type": "SELECT",
+        "is_grantable": "YES"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "flow_state",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "flow_state",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "flow_state",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "identities",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "identities",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "identities",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "identities",
+        "privilege_type": "SELECT",
+        "is_grantable": "YES"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "identities",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "identities",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "identities",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "instances",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "instances",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "instances",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "instances",
+        "privilege_type": "SELECT",
+        "is_grantable": "YES"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "instances",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "instances",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "instances",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_amr_claims",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_amr_claims",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_amr_claims",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_amr_claims",
+        "privilege_type": "SELECT",
+        "is_grantable": "YES"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_amr_claims",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_amr_claims",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_amr_claims",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_challenges",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_challenges",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_challenges",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_challenges",
+        "privilege_type": "SELECT",
+        "is_grantable": "YES"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_challenges",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_challenges",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_challenges",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_factors",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_factors",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_factors",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_factors",
+        "privilege_type": "SELECT",
+        "is_grantable": "YES"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_factors",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_factors",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_factors",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_code_sets",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_code_sets",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_code_sets",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_code_sets",
+        "privilege_type": "SELECT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_code_sets",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_code_sets",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_code_sets",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_codes",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_codes",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_codes",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_codes",
+        "privilege_type": "SELECT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_codes",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_codes",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "mfa_recovery_codes",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_authorizations",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_authorizations",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_authorizations",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_authorizations",
+        "privilege_type": "SELECT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_authorizations",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_authorizations",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_authorizations",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_client_states",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_client_states",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_client_states",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_client_states",
+        "privilege_type": "SELECT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_client_states",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_client_states",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_client_states",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_clients",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_clients",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_clients",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_clients",
+        "privilege_type": "SELECT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_clients",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_clients",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_clients",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_consents",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_consents",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_consents",
+        "privilege_type": "REFERENCES",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_consents",
+        "privilege_type": "SELECT",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_consents",
+        "privilege_type": "TRIGGER",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_consents",
+        "privilege_type": "TRUNCATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "oauth_consents",
+        "privilege_type": "UPDATE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "one_time_tokens",
+        "privilege_type": "DELETE",
+        "is_grantable": "NO"
+    },
+    {
+        "grantee": "postgres",
+        "table_schema": "auth",
+        "table_name": "one_time_tokens",
+        "privilege_type": "INSERT",
+        "is_grantable": "NO"
+    }
+]

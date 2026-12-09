@@ -1,0 +1,182 @@
+[
+    {
+        "schema_name": "auth",
+        "table_name": "users",
+        "trigger_name": "on_auth_user_created",
+        "event": "INSERT",
+        "timing": "AFTER",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION handle_new_user()"
+    },
+    {
+        "schema_name": "public",
+        "table_name": "sales",
+        "trigger_name": "sales_generate_code",
+        "event": "INSERT",
+        "timing": "BEFORE",
+        "orientation": "ROW",
+        "condition": "(new.code IS NULL)",
+        "definition": "EXECUTE FUNCTION generate_sale_code()"
+    },
+    {
+        "schema_name": "public",
+        "table_name": "stores",
+        "trigger_name": "stores_generate_code",
+        "event": "INSERT",
+        "timing": "BEFORE",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION generate_store_code()"
+    },
+    {
+        "schema_name": "realtime",
+        "table_name": "subscription",
+        "trigger_name": "tr_check_filters",
+        "event": "INSERT",
+        "timing": "BEFORE",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION realtime.subscription_check_filters()"
+    },
+    {
+        "schema_name": "realtime",
+        "table_name": "subscription",
+        "trigger_name": "tr_check_filters",
+        "event": "UPDATE",
+        "timing": "BEFORE",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION realtime.subscription_check_filters()"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets",
+        "trigger_name": "enforce_bucket_name_length_trigger",
+        "event": "INSERT",
+        "timing": "BEFORE",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.enforce_bucket_name_length()"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets",
+        "trigger_name": "enforce_bucket_name_length_trigger",
+        "event": "UPDATE",
+        "timing": "BEFORE",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.enforce_bucket_name_length()"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets",
+        "trigger_name": "enforce_versioning_status_transition",
+        "event": "UPDATE",
+        "timing": "BEFORE",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.enforce_versioning_status_transition()"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets",
+        "trigger_name": "protect_active_lifecycle_states",
+        "event": "DELETE",
+        "timing": "BEFORE",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.protect_active_lifecycle_states()"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets",
+        "trigger_name": "protect_bucket_control_insert",
+        "event": "INSERT",
+        "timing": "BEFORE",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.protect_bucket_control_columns('service_role')"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets",
+        "trigger_name": "protect_bucket_control_update",
+        "event": "UPDATE",
+        "timing": "BEFORE",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.protect_bucket_control_columns()"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets",
+        "trigger_name": "protect_bucket_control_update_role",
+        "event": "UPDATE",
+        "timing": "AFTER",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.enforce_bucket_lifecycle_service_role('service_role')"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets",
+        "trigger_name": "protect_buckets_delete",
+        "event": "DELETE",
+        "timing": "BEFORE",
+        "orientation": "STATEMENT",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.protect_delete()"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets",
+        "trigger_name": "wake_lifecycle_on_policy_write",
+        "event": "INSERT",
+        "timing": "AFTER",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.wake_lifecycle_state()"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets",
+        "trigger_name": "wake_lifecycle_on_policy_write",
+        "event": "UPDATE",
+        "timing": "AFTER",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.wake_lifecycle_state()"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "buckets",
+        "trigger_name": "wake_lifecycle_on_versioning_enable",
+        "event": "UPDATE",
+        "timing": "AFTER",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.wake_lifecycle_state()"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "objects",
+        "trigger_name": "protect_objects_delete",
+        "event": "DELETE",
+        "timing": "BEFORE",
+        "orientation": "STATEMENT",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.protect_delete()"
+    },
+    {
+        "schema_name": "storage",
+        "table_name": "objects",
+        "trigger_name": "update_objects_updated_at",
+        "event": "UPDATE",
+        "timing": "BEFORE",
+        "orientation": "ROW",
+        "condition": null,
+        "definition": "EXECUTE FUNCTION storage.update_updated_at_column()"
+    }
+]
