@@ -12,7 +12,6 @@ import DeleteSaleModal from '../components/DeleteSaleModal';
 import '../styles/sales-overview.css';
 import '../styles/sales-table.css';
 import '../styles/sales-modals.css';
-import '../styles/sales-modal.css';
 
 const PAGE_SIZE = 10;
 
