@@ -1,4 +1,4 @@
-import { Download, Plus } from 'lucide-react';
+import { Download } from 'lucide-react';
 
 export default function SalesHeader({ onExport, exporting = false }) {
     return (
@@ -15,7 +15,7 @@ export default function SalesHeader({ onExport, exporting = false }) {
                     type="button"
                     className="sales-button sales-button--secondary"
                     onClick={onExport}
-                    disabled={exporting}
+                    disabled={!onExport || exporting}
                 >
                     <Download size={16} />
                     {exporting ? 'Exportando...' : 'Exportar'}
